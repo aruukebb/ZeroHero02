@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Умная кофейня с онлайн-заказом и бонусной системой">
+    <title>Smart Coffee</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>☕ Smart Coffee</h1>
+    <div class="bonus">
+        ⭐ Бонусы: <span id="bonusBalance">0</span>
+    </div>
+</header>
+
+<section class="filters">
+    <button onclick="filterMenu('all')">Все</button>
+    <button onclick="filterMenu('hot')">Горячее</button>
+    <button onclick="filterMenu('cold')">Холодное</button>
+    <button onclick="filterMenu('dessert')">Десерты</button>
+</section>
+
+<section class="menu" id="menu"></section>
+
+<section class="constructor">
+    <h2>Создай свой напиток ☕</h2>
+
+    <div class="option-group">
+        <h3>Размер</h3>
+        <div class="options" id="sizeOptions">
+            <div class="option active" data-price="120">S<br><span>120₽</span></div>
+            <div class="option" data-price="150">M<br><span>150₽</span></div>
+            <div class="option" data-price="180">L<br><span>180₽</span></div>
+        </div>
+    </div>
+
+    <div class="option-group">
+        <h3>Молоко</h3>
+        <div class="options" id="milkOptions">
+            <div class="option active" data-price="0">Обычное</div>
+            <div class="option" data-price="20">Овсяное +20₽</div>
+            <div class="option" data-price="25">Миндальное +25₽</div>
+        </div>
+    </div>
+
+    <div class="option-group">
+        <h3>Сироп</h3>
+        <div class="options" id="syrupOptions">
+            <div class="option active" data-price="0">Без сиропа</div>
+            <div class="option" data-price="15">Карамель +15₽</div>
+            <div class="option" data-price="15">Ваниль +15₽</div>
+        </div>
+    </div>
+
+    <div class="price-preview">
+        Итого: <span id="customPrice">120</span> ₽
+    </div>
+
+    <button class="primary" onclick="addCustomDrink()">Добавить в корзину</button>
+</section>
+
+
+<section class="cart">
+    <h2>Корзина</h2>
+    <ul id="cartList"></ul>
+    <p>Сумма: <span id="totalPrice">0</span> ₽</p>
+    <button onclick="useBonus()">Использовать бонусы</button>
+    <p id="readyTime"></p>
+    <button class="primary" onclick="checkout()">Оформить заказ</button>
+    <div id="qrcode"></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
